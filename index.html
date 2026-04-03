@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Elvira Lashmaker | Депиляция и Ресницы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #2c2a3a;  /* глубокий серо-фиолетовый базовый фон */
+            color: #f0edf5;
+            line-height: 1.5;
+        }
+
+        /* контейнер для плавности */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка — полупрозрачная с серо-фиолетовым оттенком */
+        .header {
+            background: rgba(30, 28, 45, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(200, 190, 230, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d9c9ff;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .logo span {
+            font-weight: normal;
+            color: #bfafe0;
+            font-size: 14px;
+        }
+
+        .nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #e6defa;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #f3cba5;
+            text-shadow: 0 0 2px rgba(255,210,170,0.5);
+        }
+
+        /* Hero — с серо-фиолетовым градиентом */
+        .hero {
+            background: linear-gradient(135deg, #383551, #26233e, #2a2742);
+            padding: 60px 0;
+            border-radius: 0 0 40px 40px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            color: #f5efff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #dbd2fc;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-max {
+            background: #6c5b9b;
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(80, 60, 120, 0.5);
+            border: 1px solid rgba(255,240,200,0.2);
+        }
+
+        .btn-max:hover {
+            background: #55417e;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+        }
+
+        .btn-call {
+            background: #9a7bb5;
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-call:hover {
+            background: #7d5f9c;
+            transform: scale(1.02);
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(210, 190, 250, 0.3);
+        }
+
+        /* секция прайс-листа */
+        .pricelist {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #ede4ff;
+            text-shadow: 0 1px 2px black;
+        }
+
+        .subsection-title {
+            text-align: center;
+            font-size: 28px;
+            margin: 40px 0 25px;
+            color: #e2ceff;
+            letter-spacing: 0.5px;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: rgba(45, 42, 65, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+            border: 1px solid rgba(170, 140, 210, 0.4);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .price-card:hover {
+            transform: translateX(6px);
+            background: rgba(60, 55, 85, 0.85);
+            border-color: #bda0e6;
+        }
+
+        .service-name {
+            font-size: 17px;
+            font-weight: 500;
+            color: #f3eaff;
+        }
+
+        .service-desc {
+            font-size: 13px;
+            color: #bcabdf;
+            margin-top: 4px;
+        }
+
+        .service-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #f3cf9f;
+            white-space: nowrap;
+        }
+
+        .price-divider {
+            height: 2px;
+            background: linear-gradient(to right, #6a5a8a, #bca6e0, #6a5a8a);
+            margin: 30px auto;
+            max-width: 800px;
+        }
+
+        /* галерея с фоном */
+        .gallery {
+            background: #312e48;
+            padding: 70px 0;
+            border-top: 1px solid rgba(200,180,240,0.2);
+            border-bottom: 1px solid rgba(200,180,240,0.2);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(210, 190, 255, 0.3);
+            transition: 0.2s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: 0.4s;
+            display: block;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* контакты */
+        .contacts {
+            padding: 70px 0;
+        }
+
+        .contacts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e1d9ff;
+        }
+
+        .contact-buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .map {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .map iframe {
+            width: 100%;
+            border-radius: 28px;
+            height: 300px;
+            border: 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 1px solid #9a86bb;
+        }
+
+        /* футер */
+        .footer {
+            background: #1f1d2b;
+            color: #cbc3e6;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            border-top: 1px solid #413c5c;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .nav a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .subsection-title {
+                font-size: 24px;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .price-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .price-grid {
+                grid-template-columns: 1fr;
+            }
+            .service-price {
+                white-space: normal;
+            }
+            body {
+                background: #25233a;
+            }
+        }
+
+        /* дополнительные акценты для ссылок и кнопок */
+        a, button {
+            transition: all 0.2s ease;
+        }
+        .hero-text .btn-group a, .contact-buttons a {
+            cursor: pointer;
+        }
+        .contact-info strong {
+            color: #dfceff;
+        }
+        .logo span, .hero-text p, .service-desc {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <div class="logo">
+            Elvira Lashmaker <span>депиляция | ресницы</span>
+        </div>
+        <div class="nav">
+            <a href="#pricelist">Прайс</a>
+            <a href="#gallery">Работы</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Акцентирующие уверенность и свободу</h1>
+            <p>Только натуральные материалы. Без боли, без раздражения. Уютная атмосфера и идеальный результат.</p>
+            <div class="btn-group">
+                <a href="max://" class="btn-max">💬 Написать в MAX</a>
+                <a href="tel:+79125388108" class="btn-call">📞 Позвонить</a>
+            </div>
+            <p style="font-size: 14px; color: #cbbdf5; margin-top: 15px;">
+                📌 Для связи в MAX: скопируйте ссылку из чата в приложении
+            </p>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero.png" alt="Elvira Lashmaker">
+        </div>
+    </div>
+</section>
+
+<!-- Прайс-лист -->
+<section id="pricelist" class="pricelist">
+    <div class="container">
+        <h2 class="section-title">Прайс-лист</h2>
+        
+        <h3 class="subsection-title">👁️ Ресницы и брови</h3>
+        <div class="price-grid">
+            <div class="price-card"><div><div class="service-name">Долговременная укладка бровей</div></div><div class="service-price">1000 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Окрашивание бровей</div><div class="service-desc">30 мин</div></div><div class="service-price">500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Оформление и окрашивание</div><div class="service-desc">40 мин</div></div><div class="service-price">от 800 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">2D</div></div><div class="service-price">2500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Классика</div></div><div class="service-price">2300 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Коррекция</div></div><div class="service-price">2000 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Наращивание ресниц «мокрый эффект»</div></div><div class="service-price">2800 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Объемное наращивание до 5D</div></div><div class="service-price">2500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Снятие (чужое)</div><div class="service-desc">20 мин</div></div><div class="service-price">400 ₽</div></div>
+        </div>
+
+        <div class="price-divider"></div>
+
+        <h3 class="subsection-title">🍯 Депиляция</h3>
+        <div class="price-grid">
+            <div class="price-card"><div><div class="service-name">Депиляция - глубокое бикини + подмышки + ноги полностью + руки</div></div><div class="service-price">4000 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - подмышки</div><div class="service-desc">15 мин</div></div><div class="service-price">400 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - глубокое бикини</div><div class="service-desc">30 мин</div></div><div class="service-price">1400 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - глубокое бикини + подмышки + голень</div><div class="service-desc">1 ч</div></div><div class="service-price">2500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - глубокое бикини + подмышки + ноги полностью</div><div class="service-desc">1 ч 30 мин</div></div><div class="service-price">3500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - глубокое бикини + подмышки</div><div class="service-desc">30 мин</div></div><div class="service-price">1500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - бедра / голень</div><div class="service-desc">30 мин</div></div><div class="service-price">800 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - классическое бикини</div><div class="service-desc">30 мин</div></div><div class="service-price">800 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - лицо</div></div><div class="service-price">800 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - ноги полностью</div><div class="service-desc">40 мин</div></div><div class="service-price">1800 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - нос</div><div class="service-desc">20 мин</div></div><div class="service-price">300 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - руки до локтя / выше</div><div class="service-desc">30 мин</div></div><div class="service-price">700 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - руки полностью</div><div class="service-desc">45 мин</div></div><div class="service-price">1500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - спина</div><div class="service-desc">30 мин</div></div><div class="service-price">500 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - живот</div></div><div class="service-price">300 ₽</div></div>
+            <div class="price-card"><div><div class="service-name">Депиляция - ягодицы</div></div><div class="service-price">300 ₽</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="gallery">
+    <div class="container">
+        <h2 class="section-title">Примеры работ</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="images/gallery1.png" alt="Работа 1"></div>
+            <div class="gallery-item"><img src="images/gallery2.png" alt="Работа 2"></div>
+            <div class="gallery-item"><img src="images/gallery4.png" alt="Работа 3"></div>
+            <div class="gallery-item"><img src="images/gallery4.png" alt="Работа 4"></div>
+        </div>
+    </div>
+</section>
+
+<section id="contacts" class="contacts">
+    <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contacts-grid">
+            <div class="contact-info">
+                <p>📍 <strong>Адрес:</strong> Ленина 9/2, Студия птичка</p>
+                <p>⏰ <strong>Время работы:</strong> Вт–Вс 10:00 – 20:00, Пн – выходной</p>
+                <p>📞 <strong>Телефон:</strong> +7 (912) 538-81-08</p>
+                <div class="contact-buttons">
+                    <a href="max://" class="btn-max" style="padding: 10px 25px;">MAX</a>
+                    <a href="tel:+79125388108" class="btn-call" style="padding: 10px 25px;">Позвонить</a>
+                </div>
+                <p style="font-size: 14px; color: #c5b3ec; margin-top: 15px;">
+                    📌 В MAX: откройте чат → три точки → «Скопировать ссылку»
+                </p>
+            </div>
+            <div class="map">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=37.577%2C55.742&z=16&pt=37.577,55.742" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>✨ Elvira Lashmaker — акцентируем уверенность и свободу ✨</p>
+        <p style="margin-top: 8px;">© 2025 Elvira Lashmaker</p>
+    </div>
+</footer>
+
+</body>
+</html>
